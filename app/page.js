@@ -285,12 +285,39 @@ export default function App() {
               </TabsContent>
 
               <TabsContent value="challenges" className="space-y-6">
-                <div className="text-center py-12">
-                  <Trophy className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ 
+                    duration: 0.5,
+                    type: "spring",
+                    stiffness: 100
+                  }}
+                  className="text-center py-12"
+                >
+                  <motion.div
+                    animate={{ 
+                      y: [0, -10, 0],
+                      rotate: [0, 5, -5, 0]
+                    }}
+                    transition={{ 
+                      duration: 2, 
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    <Trophy className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+                  </motion.div>
                   <h3 className="text-2xl font-bold mb-2">Challenges Coming Soon!</h3>
                   <p className="text-muted-foreground">Interactive coding challenges are being prepared for you.</p>
-                </div>
+                </motion.div>
               </TabsContent>
+
+              {isAdmin && (
+                <TabsContent value="admin" className="space-y-6">
+                  <AdminPanel currentUser={currentUser} />
+                </TabsContent>
+              )}
             </Tabs>
           </div>
         )}
