@@ -33,6 +33,7 @@ import {
 import HtmlEditor from '@/components/HtmlEditor'
 import LessonsSection from '@/components/LessonsSection'
 import LanguageSelector from '@/components/LanguageSelector'
+import AdminPanel from '@/components/AdminPanel'
 
 export default function App() {
   const { theme, setTheme } = useTheme()
