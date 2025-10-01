@@ -44,17 +44,23 @@ class HTMLLearningHubTester:
         url = f"{self.base_url}{endpoint}"
         try:
             if method == "GET":
-                response = requests.get(url, headers=headers, timeout=30)
+                response = requests.get(url, headers=headers, timeout=15)
             elif method == "POST":
-                response = requests.post(url, json=data, headers=headers, timeout=30)
+                response = requests.post(url, json=data, headers=headers, timeout=15)
             elif method == "PUT":
-                response = requests.put(url, json=data, headers=headers, timeout=30)
+                response = requests.put(url, json=data, headers=headers, timeout=15)
             elif method == "DELETE":
-                response = requests.delete(url, headers=headers, timeout=30)
+                response = requests.delete(url, headers=headers, timeout=15)
             
             return response
+        except requests.exceptions.Timeout:
+            print(f"Request timeout for {method} {url}")
+            return None
+        except requests.exceptions.ConnectionError:
+            print(f"Connection error for {method} {url}")
+            return None
         except requests.exceptions.RequestException as e:
-            print(f"Request error: {e}")
+            print(f"Request error for {method} {url}: {e}")
             return None
     
     def test_api_root(self):
