@@ -194,27 +194,129 @@ export default function App() {
             </p>
             
             <div className="grid md:grid-cols-3 gap-6 mb-12 max-w-4xl mx-auto">
-              <motion.div whileHover={{ scale: 1.05, rotateY: 5 }}>
-                <Card className="p-6 hover:shadow-lg transition-all">
-                  <Play className="w-12 h-12 text-primary mx-auto mb-4" />
+              <motion.div 
+                initial={{ opacity: 0, y: 50, rotateX: -15 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ delay: 0.2, duration: 0.6, type: "spring" }}
+                whileHover={{ 
+                  scale: 1.05, 
+                  rotateY: 5,
+                  boxShadow: "0 25px 50px rgba(0,0,0,0.15)"
+                }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Card className="p-6 hover:shadow-lg transition-all relative overflow-hidden">
+                  <motion.div
+                    animate={{ 
+                      rotate: [0, 360],
+                      scale: [1, 1.1, 1]
+                    }}
+                    transition={{ 
+                      duration: 3, 
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    <Play className="w-12 h-12 text-primary mx-auto mb-4" />
+                  </motion.div>
                   <h3 className="text-xl font-semibold mb-2">Live Editor</h3>
                   <p className="text-muted-foreground">Code and see results instantly with our real-time HTML compiler</p>
+                  <motion.div 
+                    className="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-full"
+                    animate={{ 
+                      scale: [1, 1.2, 1],
+                      opacity: [0.3, 0.6, 0.3]
+                    }}
+                    transition={{ 
+                      duration: 2, 
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
                 </Card>
               </motion.div>
               
-              <motion.div whileHover={{ scale: 1.05, rotateY: 5 }}>
-                <Card className="p-6 hover:shadow-lg transition-all">
-                  <BookOpen className="w-12 h-12 text-primary mx-auto mb-4" />
+              <motion.div 
+                initial={{ opacity: 0, y: 50, rotateX: -15 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ delay: 0.4, duration: 0.6, type: "spring" }}
+                whileHover={{ 
+                  scale: 1.05, 
+                  rotateY: 5,
+                  boxShadow: "0 25px 50px rgba(0,0,0,0.15)"
+                }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Card className="p-6 hover:shadow-lg transition-all relative overflow-hidden">
+                  <motion.div
+                    animate={{ 
+                      rotateY: [0, 180, 360],
+                    }}
+                    transition={{ 
+                      duration: 4, 
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    <BookOpen className="w-12 h-12 text-primary mx-auto mb-4" />
+                  </motion.div>
                   <h3 className="text-xl font-semibold mb-2">Structured Learning</h3>
                   <p className="text-muted-foreground">Progress through carefully crafted lessons from basics to advanced</p>
+                  <motion.div 
+                    className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-purple-600"
+                    animate={{ 
+                      scaleX: [0, 1, 0],
+                    }}
+                    transition={{ 
+                      duration: 3, 
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
                 </Card>
               </motion.div>
               
-              <motion.div whileHover={{ scale: 1.05, rotateY: 5 }}>
-                <Card className="p-6 hover:shadow-lg transition-all">
-                  <Trophy className="w-12 h-12 text-primary mx-auto mb-4" />
+              <motion.div 
+                initial={{ opacity: 0, y: 50, rotateX: -15 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ delay: 0.6, duration: 0.6, type: "spring" }}
+                whileHover={{ 
+                  scale: 1.05, 
+                  rotateY: 5,
+                  boxShadow: "0 25px 50px rgba(0,0,0,0.15)"
+                }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Card className="p-6 hover:shadow-lg transition-all relative overflow-hidden">
+                  <motion.div
+                    animate={{ 
+                      y: [0, -10, 0],
+                      rotate: [0, 10, -10, 0]
+                    }}
+                    transition={{ 
+                      duration: 2.5, 
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    <Trophy className="w-12 h-12 text-primary mx-auto mb-4" />
+                  </motion.div>
                   <h3 className="text-xl font-semibold mb-2">Interactive Challenges</h3>
                   <p className="text-muted-foreground">Test your skills with coding challenges and quizzes</p>
+                  <motion.div 
+                    className="absolute top-2 right-2"
+                    animate={{ 
+                      rotate: [0, 360],
+                      scale: [0.8, 1.2, 0.8]
+                    }}
+                    transition={{ 
+                      duration: 2, 
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    <div className="w-3 h-3 bg-yellow-400 rounded-full" />
+                  </motion.div>
                 </Card>
               </motion.div>
             </div>
