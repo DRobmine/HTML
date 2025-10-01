@@ -571,22 +571,22 @@ class HTMLLearningHubTester:
         print(f"Base URL: {self.base_url}")
         print("=" * 80)
         
-        # Test sequence
+        # Test sequence - ensure admin login happens before admin tests
         tests = [
             self.test_api_root,
             self.test_user_registration,
-            self.test_admin_registration,
+            self.test_admin_registration,  # This will call admin_login if needed
             self.test_user_login,
             self.test_invalid_login,
             self.test_get_lessons_public,
-            self.test_create_lesson_admin,
             self.test_create_lesson_unauthorized,
+            self.test_create_lesson_admin,  # Moved after admin registration
             self.test_get_specific_lesson,
             self.test_get_user_progress,
             self.test_update_user_progress,
             self.test_html_compiler,
-            self.test_admin_users_endpoint,
             self.test_admin_users_unauthorized,
+            self.test_admin_users_endpoint,  # Moved after admin registration
             self.test_cors_headers,
             self.test_mongodb_connection
         ]
