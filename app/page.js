@@ -255,7 +255,7 @@ export default function App() {
 
             {/* Main Learning Interface */}
             <Tabs defaultValue="editor" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-3">
+              <TabsList className={`grid w-full ${isAdmin ? 'grid-cols-4' : 'grid-cols-3'}`}>
                 <TabsTrigger value="editor" className="flex items-center space-x-2">
                   <Code className="w-4 h-4" />
                   <span>HTML Editor</span>
@@ -268,6 +268,12 @@ export default function App() {
                   <Trophy className="w-4 h-4" />
                   <span>Challenges</span>
                 </TabsTrigger>
+                {isAdmin && (
+                  <TabsTrigger value="admin" className="flex items-center space-x-2">
+                    <Shield className="w-4 h-4" />
+                    <span>Admin Panel</span>
+                  </TabsTrigger>
+                )}
               </TabsList>
 
               <TabsContent value="editor" className="space-y-6">
