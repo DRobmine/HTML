@@ -139,8 +139,13 @@ class HTMLLearningHubTester:
             else:
                 self.log_result("Admin Registration", False, f"Admin role not assigned: {data}")
         elif response and response.status_code == 400:
-            # Admin might already exist, try login
-            return self.test_admin_login()
+            # Admin already exists, try login instead
+            data = response.json()
+            if "already exists" in data.get("message", ""):
+                self.log_result("Admin Registration", True, "Admin already exists, proceeding to login")
+                return self.test_admin_login()
+            else:
+                self.log_result("Admin Registration", False, f"Registration failed: {data}")
         else:
             status = response.status_code if response else "No response"
             self.log_result("Admin Registration", False, f"Status: {status}")
