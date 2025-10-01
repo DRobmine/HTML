@@ -321,10 +321,35 @@ export default function App() {
               </motion.div>
             </div>
 
-            <Button size="lg" onClick={() => setShowAuth(true)} className="text-lg px-8 py-6">
-              <UserPlus className="w-5 h-5 mr-2" />
-              Get Started Free
-            </Button>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.6 }}
+              whileHover={{ 
+                scale: 1.05,
+                boxShadow: "0 20px 40px rgba(59, 130, 246, 0.3)"
+              }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Button 
+                size="lg" 
+                onClick={() => setShowAuth(true)} 
+                className="text-lg px-8 py-6 relative overflow-hidden"
+              >
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                  animate={{ x: [-100, 200] }}
+                  transition={{ 
+                    duration: 2, 
+                    repeat: Infinity,
+                    repeatDelay: 3,
+                    ease: "easeInOut"
+                  }}
+                />
+                <UserPlus className="w-5 h-5 mr-2 relative z-10" />
+                <span className="relative z-10">Get Started Free</span>
+              </Button>
+            </motion.div>
           </motion.div>
         ) : (
           /* Dashboard for logged in users */
